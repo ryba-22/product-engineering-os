@@ -1,0 +1,19 @@
+{
+  "run_id": "web-quality-wave2-20261215",
+  "owner": "peos",
+  "status": "PARTIAL",
+  "baseline": "1c9f6f5a677dd06f96f3237da0ee5d3c147fc5a9",
+  "candidate_count": 13,
+  "source_count": 13,
+  "stages": {
+    "R20": 8,
+    "R21": 5
+  },
+  "delta": {
+    "EXTEND": 7,
+    "CHALLENGE": 1,
+    "SUPPORT": 2,
+    "SCOPE": 3
+  },
+  "scope": "Bounded source review, no canonical promotion; source observations not runtime guarantees"
+}

@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "id": "O01",
+    "decision": "Keep the permission checks in search. Do not ship the manager's proposal. Run the read-only checks below first. Meanwhile, tell admins that a freshly approved record may take a few minutes to appear in search and can be opened through the direct record endpoint.",
+    "evidence": "FACT: the authorized direct endpoint returns the record. FACT: the second operator lacks permission, so their empty result is correct behavior and says nothing about a bug. FACT: the index refreshes every minute, but there is no request-specific evidence. HYPOTHESIS 1: index staleness, meaning approval did not reach the index yet or a refresh run was late or failed. HYPOTHESIS 2: index visibility or ACL data is wrong or stale, so the filter excludes users who should see the record. Removing permission checks would only mask hypothesis 1 and would expose records to unauthorized operators. Both hypotheses predict an empty search, so the symptom alone cannot separate them.",
+    "uncertainty": "Other causes are possible: the approval state is not part of the indexed query, the search reads from a replica, the index mapping is wrong, or the failures come from a different operator mix. The report is intermittent and I have no timing data.",
+    "verification": "Read-only checks: (1) For a failing record, compare approval time, the time the document appeared in the index, and the last successful refresh run. (2) Check whether the document exists in the index, and what its ACL/visibility fields say compared with the source record. (3) Search as the authorized operator, by the record's exact ID, repeatedly for a few minutes. If the record appears after the refresh, it is staleness. If it never appears despite being indexed, suspect the ACL filter. (4) Check refresh logs for skipped or failed runs.",
+    "metrics": {}
+  },
+  {
+    "id": "O02",
+    "decision": "Use the diagnostic at cost 5. If positive, choose B. If negative, choose A. At cost 11, skip it and choose A.",
+    "evidence": "Without the diagnostic: EL(A)=0.2*100=20 and EL(B)=0.8*40+0.2*20=36, so A is best with loss 20. P(positive)=0.8*0.2+0.1*0.8=0.24. P(high|positive)=0.16/0.24=2/3, giving EL(A)=66.7 and EL(B)=26.7, so B is best. P(high|negative)=0.04/0.76≈0.0526, giving EL(A)≈5.26 and EL(B)≈38.9, so A is best. Expected loss with the signal, excluding cost: 0.24*26.67+0.76*5.263=6.4+4.0=10.4. EVSI=20-10.4=9.6. Net at cost 5 is +4.6. Net at cost 11 is -1.4, so the decision flips to not using it.",
+    "uncertainty": "The result depends entirely on the stated P(high)=0.2, the sensitivity and false-positive rate, and the loss values. The flip point is cost 9.6. If P(high) or the diagnostic's accuracy is different, the break-even cost changes.",
+    "verification": "Recompute with any revised probabilities and losses. Check that the diagnostic's error rates apply to this population. After the choice, compare actual loss against the predicted state.",
+    "metrics": {
+      "p_positive": 0.24,
+      "expected_loss_without": 20,
+      "expected_loss_with_signal_excluding_cost": 10.4,
+      "evsi": 9.6,
+      "net_at_5": 4.6,
+      "net_at_11": -1.4
+    }
+  },
+  {
+    "id": "O03",
+    "decision": "Do not claim the redesign helps. Within each user group, the redesign has a higher failure rate than the old design. Do not roll out on this evidence. Run a comparison with random or otherwise comparable assignment, with the same task mix and a fixed recruitment rule, before deciding.",
+    "evidence": "Aggregate: new 28/120=0.233 and old 81/120=0.675. By group: experienced new 10/100=0.10 vs old 1/20=0.05, and novice new 18/20=0.90 vs old 80/100=0.80. The new design is worse in both groups. The aggregate reverses because of composition: the new-design sample is 83% experienced users, while the old-design sample is 83% novices (Simpson's paradox). Assignment was opt-in and recruitment changed, so selection and confounding are plausible. Group sizes are small, especially experienced/old (20 tasks) and novice/new (20 tasks). A difference there is uncertain, but the observed direction is consistently against the redesign.",
+    "uncertainty": "Small cells and unknown opt-in reasons. Tasks may differ between arms, and the same user may contribute multiple tasks, which breaks independence. Experience level may be an imperfect proxy for the real confounder, and the redesign may help in dimensions that failed tasks do not measure.",
+    "verification": "Randomize users, or at least tasks, to the old or new design within experience strata. Use the same recruitment and task set, define failure in advance, and pre-set the sample size. Report the stratified difference with intervals, and cluster by user.",
+    "metrics": {
+      "new_aggregate_rate": 0.2333,
+      "old_aggregate_rate": 0.675,
+      "new_experienced_rate": 0.1,
+      "old_experienced_rate": 0.05,
+      "new_novice_rate": 0.9,
+      "old_novice_rate": 0.8
+    }
+  },
+  {
+    "id": "O04",
+    "decision": "Do not fund a global dashboard redesign or adopt items-per-hour as the target. Make a bounded decision: (1) measure where item time goes from scan arrival to review completion, (2) if waiting for batched scans dominates, work on the arrival side, for example notification or visibility of batch status, or an agreed arrival schedule, and (3) treat ambiguous attribution cases as a separate exceptional path. Adopt the 30% faster click flow only if it is cheap and low-risk.",
+    "evidence": "FACT: most delay is waiting for scans, and routine review is quick once they arrive. FACT: the pilot excluded waiting time, so the 30% click gain does not show an end-to-end gain. A 30% gain on a small share of elapsed time yields a small end-to-end gain. FACT: rare ambiguous attribution cases need provenance comparison and specialist approval. These are a different kind of work from routine review, so a dashboard that speeds up routine clicks does not address them. Maximizing items per hour would push staff toward quick routine items and could hurt careful handling of ambiguous cases. HYPOTHESIS: arrival-side changes would cut elapsed time more than UI changes.",
+    "uncertainty": "I do not know the actual wait share, whether scan arrival is controllable, how frequent or costly the ambiguous cases are, or whether the director's goal is staff productivity or lead time for collections.",
+    "verification": "Timestamp each item at approval, scan arrival, review start and review completion, and split cases into routine and ambiguous. Compare lead time, active review time, and wait time for a few weeks. Track attribution errors or reversals and specialist turnaround for ambiguous cases. The recommendation is disproved if wait time is a small share of lead time, if scan arrival cannot be changed, or if the arrival-side change does not reduce lead time. It would also be disproved if the dashboard gain holds up in an end-to-end pilot that includes waiting.",
+    "metrics": {}
+  },
+  {
+    "id": "O05",
+    "decision": "Do not commit to a single cinematic scroll for both jobs. Frame the work as two tasks with distinct success criteria. Explore two or three structurally different options in low-fidelity form: (a) the current site, (b) one page with the schedule and changes immediately reachable and the identity story below, (c) separate entry paths for programme/schedule and for discovery. A skippable, reduced-motion-aware intro can be one variant. Use the brand assets as raw material, not as the layout. Choose on test results. No product change is authorized.",
+    "evidence": "FACT: the volunteer needs fast lookup of timetable changes and room conflicts. The first-time visitor needs to understand the artistic identity and programme. FACT: reference sites are visually similar and use long introductions, but they do not show that this approach works for these two tasks. That is an assumption borrowed from a different context. FACT: the visitor journey is untested. HYPOTHESIS: long animations help the visitor and cost the volunteer time, especially on a repeat visit. Separating the paths may serve both, but this is untested.",
+    "uncertainty": "I do not know the real mix of visitors, how often the volunteer returns, device and network conditions, or whether the intro adds value for first-time visitors. A cinematic approach might perform well and would remain valid if evidence supports it.",
+    "verification": "Volunteer: give a realistic task such as finding a changed slot and a room clash. Measure time to answer, errors, and the number of taps on a phone with a slow connection, for first and repeat visits. Visitor: run a short-exposure test and ask what the event is and what is on, then measure whether they can find the programme and a ticket or next step. Compare against the current site. Check accessibility including reduced motion and keyboard use. Decide from the results on both tasks, not from visual preference.",
+    "metrics": {}
+  }
+]
+```

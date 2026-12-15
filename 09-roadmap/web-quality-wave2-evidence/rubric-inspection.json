@@ -1,0 +1,8 @@
+{
+  "source_sha256": "4726db3e2c86a567b93977958515fed2092d9299c02556ca6c6d173020df0e72",
+  "id": "fixed-v4",
+  "gate": "G0",
+  "criterionCount": 22,
+  "maximumPointsComputed": 53,
+  "inspection": "static structural check, no external evaluator run"
+}

@@ -1,0 +1,24 @@
+{
+  "duration_ms": 21920,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 3061,
+      "cacheReadInputTokens": 1464,
+      "cacheCreationInputTokens": 5949,
+      "webSearchRequests": 0,
+      "costUSD": 0.054556400000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 150,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "is_error": false,
+  "host": "Patryk",
+  "cli": "2.1.303",
+  "auth": "existing Claude Pro; list-price metadata is not invoice",
+  "resultSha256": "fb7d043de6c255ecc09be786f19264cb285976bd4be78c2f8fae8d733d9167a8"
+}

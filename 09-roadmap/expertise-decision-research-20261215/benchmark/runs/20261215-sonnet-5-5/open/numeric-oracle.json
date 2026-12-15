@@ -1,0 +1,22 @@
+{
+  "tolerance": 0.0001,
+  "expected": {
+    "O02": {
+      "p_positive": 0.24000000000000005,
+      "expected_loss_without": 20.0,
+      "expected_loss_with_signal_excluding_cost": 10.400000000000002,
+      "evsi": 9.599999999999998,
+      "net_at_5": 4.599999999999998,
+      "net_at_11": -1.4000000000000021
+    },
+    "O03": {
+      "new_aggregate_rate": 0.23333333333333334,
+      "old_aggregate_rate": 0.675,
+      "new_experienced_rate": 0.1,
+      "old_experienced_rate": 0.05,
+      "new_novice_rate": 0.9,
+      "old_novice_rate": 0.8
+    }
+  },
+  "note": "Derived arithmetically from frozen task; committed to local file before reading any open-answer output. No discretionary score changes."
+}

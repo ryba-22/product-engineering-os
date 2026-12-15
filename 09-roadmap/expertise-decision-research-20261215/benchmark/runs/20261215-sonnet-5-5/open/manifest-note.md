@@ -1,0 +1,1 @@
+The pre-generation hash list used absolute shared-input paths; only those path labels were normalized to relative paths. The original SHA-256 digests are unchanged. Numeric oracle was derived before any open-answer output was read, after generation was started; rubric and task were frozen before generation.

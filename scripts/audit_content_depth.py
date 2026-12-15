@@ -20,6 +20,12 @@ def intentionally_concise(p: Path) -> bool:
         'examples/idempotent-enrollment/EVALUATION.md',
         'examples/idempotent-enrollment/README.md',
         '06-modules/STAGE-INDEX.md',
+        # Frozen benchmark inputs and concise provenance notes are evidence,
+        # not substantive playbooks. Do not pad or alter their hashed content.
+        '09-roadmap/expertise-decision-research-20261215/benchmark/supplement.md',
+        '09-roadmap/expertise-decision-research-20261215/benchmark/PROTOCOL.md',
+        '09-roadmap/expertise-decision-research-20261215/benchmark/runs/20261215-sonnet-5-5/open/PROTOCOL.md',
+        '09-roadmap/expertise-decision-research-20261215/benchmark/runs/20261215-sonnet-5-5/open/manifest-note.md',
     }: return True
     return False
 
