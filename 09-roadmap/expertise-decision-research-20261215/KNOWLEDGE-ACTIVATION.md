@@ -1,0 +1,26 @@
+# Knowledge activation: use existing knowledge, not a larger prompt (R36/R39)
+Candidate extension to 00-core/research-first-decisions.md and existing routing. No new top-level workflow, role, gate or skill installation.
+
+## Small decision packet
+1. Observe the actual requested outcome, project facts/owner, risk, and accepted decisions. Distinguish evidence from proposed interpretation. Project facts and user intent override general suggestions; hard constraints/authority remain mandatory.
+2. Form a diagnostic question in structural terms: what must be decided, what is uncertain, which cues discriminate neighboring problem classes, what result would change the next action? Prefer current project code/data and real task observations over generalized advice.
+3. Route to the existing owner. Architecture/domain: PMA, Book Decision Atlas, Domain Archetype Atlas; operational method: PEOS; UX: UI/UX; concrete operational UI evidence: Admin UI Research; platform/stack: Atlas; product facts: project. Use EKH search in PL/EN and read the actual source at a pinned revision; authority is separate from claim maturity. The preceding wave showed ID-only search can fail; use pinned crosswalk or descriptive query. Never load all evidence into every task.
+4. Select only relevant source contracts. Each selected item needs a source locator/version, scope, maturity, applicable cue, counterexample, and what decision it changes. Preserve conflicts instead of averaging. Distinguish evidence from transfer hypothesis. If a necessary source is missing, mark that explicitly, not silent abstention.
+5. Apply the smallest decision method. For reversible low-risk routine work, existing verified contract + minimal validation suffices. For uncertain symptoms, reconstruct/discriminate. For evidence-sensitive consequential decisions, compare zero/simple/credible options and switching criteria; invoke risk-specific owners/approval. If more research cannot affect decision or cost exceeds value, stop.
+6. Commit only project-local decisions to the project ADR/issue with existing template. Verification must use external observations, tests, runtime/real user outcomes or authorized owner review. An explanation, agent agreement, linter pass or screenshot is not a substitute for the applicable oracle.
+7. Capture outcome against prediction, changed assumptions and surprises. Route reusable lessons through source owner and source-delta pipeline; never update active policy merely because a single experiment succeeded. No claim that an LLM learns weights from a case log.
+
+## Decision record addition (reuse existing ADR)
+Question and material risk → structural diagnosis + competing class → project evidence → selected knowledge (why relevant / why not neighboring advice) → method and why sufficient → options + hard constraints → verdict and owner → distinguishing observation / rollback → stop or revisit trigger. Record only fields that add decision value at current risk.
+
+## Examples of activation, not project-state claims
+- CRD Finance synthetic unknown write: use existing domain truth and retry/idempotency knowledge, not generic error-copy advice first. Reconcile effect; only retry when same operation identity contract is established. UI copy projects verified status. Counterexample: proven read-only request can be retried without write reconciliation.
+- WieniawskiApp schedule readability: inspect actual teacher task and fixture; reapply prior R11 typography measurement and mobile status-discoverability evidence. Differentiate daily agenda from whole-course grid. Do not copy a narrower reading-column rule to a comparison grid. Verify task success and collisions with long names.
+- Awizo Wrapped creative direction: use existing narrative and visual cases plus design-fixation/analogical hypotheses. Produce independent concepts from the data story before references; compare diversity, comprehension and data truth, including reduced-motion. Do not copy third-party artwork.
+- API architecture: first look up Book Corpus existing decisions and PMA model; a familiar retry pattern is conditional on same effect identity, failure boundaries and auth. Select simpler viable approach; do not introduce queue merely for latency assumptions.
+
+## Reviewer protocol (conditional)
+For R2+ unresolved consequential decisions, existing roles may obtain different evidence: Discovery/operator task facts; domain owner invariants; Architecture coupling/failure; Design actual interactions; Security authorization; QA executable oracle; SRE runtime. Record sources independently before sharing preferred verdict when anchoring matters. Coordinator synthesizes explicit disagreements; no pseudo-independent named personas, majority approval or consensus as proof. Human approval stays with existing authority. For small reversible tasks skip extra review when no new information would be gained.
+
+## Activation gate
+Test routing, retrieval, selection, application and actual result separately. Evaluate critical omissions and forbidden guidance, not just retrieval hit@k. Test contrast pairs, out-of-scope requests, missing evidence, costs, and external verification. Compare same model/host with existing PEOS before proposing operational source delta. One small experiment cannot activate rules. No global installation.

@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL_CANDIDATE",
+  "date": "2026-12-15",
+  "baseline": "2941c9731f781ec20781caaef87068c7e0242a6a",
+  "records": 33,
+  "stages": {
+    "R25": 4,
+    "R26": 4,
+    "R27": 3,
+    "R28": 4,
+    "R32": 4,
+    "R34": 4,
+    "R35": 7,
+    "R38": 3
+  },
+  "deltas": {
+    "EXTEND": 19,
+    "SCOPE": 2,
+    "SUPPORT": 6,
+    "CHALLENGE": 6
+  },
+  "source_access": "Bounded web sections/indexed abstracts; one prior-wave source reuse; no original datasets reproduced"
+}
