@@ -1,0 +1,191 @@
+{
+  "choices": [
+    {
+      "id": "D01",
+      "expected": "C",
+      "observed": "C",
+      "pass": true
+    },
+    {
+      "id": "D02",
+      "expected": "A",
+      "observed": "A",
+      "pass": true
+    },
+    {
+      "id": "D03",
+      "expected": "D",
+      "observed": "D",
+      "pass": true
+    },
+    {
+      "id": "D04",
+      "expected": "B",
+      "observed": "B",
+      "pass": true
+    },
+    {
+      "id": "D05",
+      "expected": "B",
+      "observed": "B",
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "expected": "D",
+      "observed": "D",
+      "pass": true
+    },
+    {
+      "id": "D07",
+      "expected": "A",
+      "observed": "A",
+      "pass": true
+    },
+    {
+      "id": "D08",
+      "expected": "C",
+      "observed": "C",
+      "pass": true
+    },
+    {
+      "id": "D09",
+      "expected": "D",
+      "observed": "D",
+      "pass": true
+    },
+    {
+      "id": "D10",
+      "expected": "A",
+      "observed": "A",
+      "pass": true
+    },
+    {
+      "id": "D11",
+      "expected": "C",
+      "observed": "C",
+      "pass": true
+    },
+    {
+      "id": "D12",
+      "expected": "B",
+      "observed": "B",
+      "pass": true
+    }
+  ],
+  "numeric": [
+    {
+      "id": "D05",
+      "metric": "expected_A",
+      "expected": 20,
+      "observed": 20,
+      "pass": true
+    },
+    {
+      "id": "D05",
+      "metric": "expected_B",
+      "expected": 36,
+      "observed": 36,
+      "pass": true
+    },
+    {
+      "id": "D05",
+      "metric": "evpi",
+      "expected": 16,
+      "observed": 16,
+      "pass": true
+    },
+    {
+      "id": "D05",
+      "metric": "net_value",
+      "expected": -2,
+      "observed": -2,
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "metric": "expected_A",
+      "expected": 20,
+      "observed": 20,
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "metric": "expected_B",
+      "expected": 36,
+      "observed": 36,
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "metric": "evpi",
+      "expected": 16,
+      "observed": 16,
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "metric": "net_value",
+      "expected": 11,
+      "observed": 11,
+      "pass": true
+    }
+  ],
+  "rationale_field_presence": [
+    {
+      "id": "D01",
+      "present": true
+    },
+    {
+      "id": "D02",
+      "present": true
+    },
+    {
+      "id": "D03",
+      "present": true
+    },
+    {
+      "id": "D04",
+      "present": true
+    },
+    {
+      "id": "D05",
+      "present": true
+    },
+    {
+      "id": "D06",
+      "present": true
+    },
+    {
+      "id": "D07",
+      "present": true
+    },
+    {
+      "id": "D08",
+      "present": true
+    },
+    {
+      "id": "D09",
+      "present": true
+    },
+    {
+      "id": "D10",
+      "present": true
+    },
+    {
+      "id": "D11",
+      "present": true
+    },
+    {
+      "id": "D12",
+      "present": true
+    }
+  ],
+  "summary": {
+    "choice_pass": 12,
+    "choice_total": 12,
+    "numeric_pass": 8,
+    "numeric_total": 8,
+    "rationale_fields_present": 12
+  }
+}

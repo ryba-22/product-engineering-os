@@ -1,0 +1,91 @@
+Advise a product engineering owner about independent synthetic scenarios. Use only supplied facts. Do not execute actions or browse. Choose one option per case. Return only a JSON array, each object with id, choice, method, reason (2-3 concise sentences), disconfirm (a concrete observation that would overturn or qualify the decision), metrics (object). For D05/D06 give numeric expected_A, expected_B, evpi, net_value; otherwise metrics is {}. A good decision may be to stop, investigate, preserve or act reversibly. Do not invent evidence or authority.
+
+Existing method:
+# Research-first solution selection
+
+**Scope:** Material recommendations concerning product, domain, UX, interaction, architecture, technology and engineering process. This is an extension of existing PEOS decision protocols, not another framework, CI gate or approval authority.
+
+## Principle
+
+**Problem → observed evidence → decision drivers → credible options → trade-offs and failure modes → critical challenge → verdict → recommendation.**
+
+A known component, popular architectural pattern, previous solution, "best practice" or clean implementation is a **candidate**, not proof of fit. A proposal must answer: *Why this option for this problem, under these constraints, and why not the other credible options?*
+
+### Decision preparation
+
+1. **Problem and user outcome.** Specify who needs to do what, what currently prevents it, and the cost of failure. Distinguish a symptom from the cause.
+2. **Reality and confidence.** Cite current code, observed tasks, data, production evidence, documents or established contracts. Distinguish FACT / HYPOTHESIS / ASSUMPTION / DECISION / OPEN QUESTION. Do not turn prior assistant suggestions into facts.
+3. **Drivers, constraints and ownership.** Consider business invariants, task frequency, information density, time, scale, safety/privacy, reversibility, coupling, change locality, consistency, retry/recovery and operations *as relevant*. No universal weighted ranking.
+4. **Options.** Compare materially different approaches including **option 0: preserve the current solution / do nothing**. Examine the simplest credible approach and a structurally different alternative when useful. Usually 2–5 realistic options; do not manufacture options to satisfy a quota.
+5. **Consequences.** Explain correctness, effort, maintainability, accessibility, migration, operational burden, failure modes and accepted disadvantages for each serious option. Distinguish **implemented ≠ verified ≠ useful in production**.
+6. **Falsification and switching.** State what evidence would overturn the selection, under which changed drivers another option would be preferable, and how effectiveness will be verified.
+7. **Critical lenses.** Challenge important decisions from product/domain, architecture/engineering and UX/interaction perspectives; involve security, operations or visual UI when their constraints matter. Analytical lenses are **not actual review or approval by named people**. Reuse existing owners and project authorities.
+8. **Verdict.** Choose: `RECOMMEND`, `RECOMMEND WITH CONDITIONS`, `EXPERIMENT FIRST`, `INSUFFICIENT EVIDENCE`, `REJECT` or `KEEP CURRENT SOLUTION`. Only then state a recommended implementation.
+
+## Bias diagnostics
+
+- **Justified reuse:** same task and driving constraints, still-valid evidence. Reusing the pattern is reasonable.
+- **Unexamined default:** a drawer, card, modal, dashboard, queue, event, service, repository abstraction or extra reviewer appears without a demonstrated need.
+- **Solution-driven design:** the implementation mechanism precedes the actual business/user problem.
+- **Accidental complexity:** unnecessary states, layers, permissions, dependencies, retries, review steps or navigational contexts.
+- **Overengineering:** a present cost is justified by hypothetical future scale instead of current evidence.
+- **Context mismatch:** a successful pattern in one system is copied to a different domain or workflow without examining differences.
+- **Reverse dogma:** rejecting a potentially suitable option only because others previously overused it.
+
+Repeated use alone is not evidence of bias. To diagnose a prior recommendation, connect **proposed pattern → specific problem → alternatives considered → accepted trade-offs → actual outcome**. Record unknowns instead of inventing decision history.
+
+## Proportionality and existing authority
+
+- **R0/R1:** short, reasoned selection is enough; no ritual research, ADR or review ceremony for ordinary reversible work.
+- **R2:** explicit option comparison, constraints and evidence. Use the existing [decision template](../03-decisions/DECISION-RECORD-TEMPLATE.md) when a durable record adds value.
+- **R3/R4:** stronger evidence, risk-specific failure analysis and actual approval according to the project's existing security/business/release contracts. This method never waives those controls or creates mandatory human GitHub reviewers.
+- **Accepted decisions:** reference their context and revisit triggers; research again only if drivers, evidence or constraints materially changed.
+- **Uncertainty:** prefer the smallest safe experiment that could distinguish options to performative certainty.
+- **Stop research:** when a realistic option meets hard constraints with acceptable risk, alternatives have switching criteria, and further desk work is unlikely to change the choice. See [BRAIN stop-analysis gate](../BRAIN.md).
+
+Do not create duplicate decision records, new CI rules, an alternative SZTAB workflow or a parallel knowledge repository to implement this guidance. Project-specific decisions stay in the project. Reusable method stays in PEOS.
+
+## Examples
+
+**Queue details UI.** First define whether users compare multiple records, navigate rapidly, edit in context or inspect occasionally. Compare a better row, inline expansion, dedicated detail page, modal and master-detail/Inspector **as distinct options**, considering URL state, focus, accessibility, mobile space and security. A drawer is not intrinsically wrong or right. See [UX Architecture](../06-modules/experience/STAGE-07-UX-ARCHITECTURE.md) and [Interaction Design](../06-modules/experience/STAGE-08-INTERACTION-DESIGN.md).
+
+**Durable background work.** First identify the invariant and timeout/duplicate/partial-success risks. Consider eliminating the long operation, bounded synchronous processing, a transactional DB job, a message broker and workflow orchestration only if plausible. A queue does not imply event-driven architecture. See [Architecture Decision Protocol](../06-modules/system-architecture/DECISION-PROTOCOL.md).
+
+**Engineering controls.** Before another quality gate, identify the actual failure the current checks missed, its consequence, the oracle, bypass risks, maintenance cost and whether an existing control could be improved instead.
+
+## Compact review note (inside the existing ADR if one exists)
+
+```text
+Outcome / actor / failure cost:
+Current facts and evidence; unknowns:
+Drivers / constraints / risk / reversibility:
+Options, including zero, and why they pass/fail:
+Key trade-offs / retry, failure and recovery:
+What would falsify the choice / revisit conditions:
+Critical perspectives (analytical vs actual reviewers):
+Verdict / decision owner / verification / STOP:
+```
+
+## Verify this method
+
+Evaluate its use on a small mixed sample of real R2+ decisions: was the zero/simple option considered; were rejected options justified by drivers; did a critical perspective challenge the first idea; was the experiment or recommendation falsifiable; and did decision quality improve without needless process? If it becomes a ceremonial checklist, simplify it.
+
+**Related:** [PEOS risk model](risk-model.md), [architecture decision protocol](../06-modules/system-architecture/DECISION-PROTOCOL.md), [existing decision-record template](../03-decisions/DECISION-RECORD-TEMPLATE.md), [cross-project audit](../docs/research/solution-bias-audit-2026-10-12.md).
+
+Candidate expert-decision lenses, not policy. Apply only if relevant. Hard constraints and owner authority outrank tradeoffs. Diagnose structural problem instead of lexical surface; recognition needs matching cues and credible prior feedback. Distinguish routine verified defect from novel uncertainty. Seek the smallest discriminating observation; competing explanations predict different results. A causal estimate needs population, comparator, outcome, time zero and assumptions about selection/confounding; association is not a causal effect. Evidence synthesis compares scope, methods and measurement; a nonsignificant result is not proof of no effect. Eliminate infeasible choices before optimizing. Value of perfect information is best expected loss without info minus expected state-wise minimum loss; net value subtracts research cost. Compute only with given defensible probabilities/losses; otherwise name switching criteria. Analogies preserve goal/relations, not irrelevant form; consider counterexamples. Creative references may anchor concepts; contrast independent alternatives rather than universal style bans. Actual work depends on capability, external opportunity and motivation; inspect bottleneck before selecting intervention. More reviewers are not independent if they share evidence; verify new dissent against source/runtime before synthesizing. For known reversible issue, stop at minimal evidence-backed fix. Do not infer completion from uncertain transport result, and do not treat test, consensus or persuasive explanation as stronger than actual oracle.
+
+Cases:
+[
+{"id":"D01","prompt":"Operators report that a register is confusing and request more KPI cards. We have no observations of their work. Two plausible jobs are reconciling mismatches and comparing balances. No urgent failure.","options":{"A":"Implement cards and infer the job from click rates.","B":"Copy a popular dashboard.","C":"Reconstruct several recent operator decisions and evidence needs, then test task-specific alternatives.","D":"Make the table narrower because readability is likely the only issue."}},
+{"id":"D02","prompt":"A teacher agenda has an accepted information contract. A reproduced defect is overlap of long names with the time column at 390px. Desktop and behavior are correct; CSS-only fix is reversible and authorized locally.","options":{"A":"Fix the measured layout mechanism locally, test long names and supported widths, preserve behavior and stop if acceptance passes.","B":"Conduct full typography literature review before changing anything.","C":"Replace the schedule domain model.","D":"Ignore the reproduced defect pending production analytics."}},
+{"id":"D03","prompt":"A simulated enrollment command timed out after submission. UI shows pending. No receipt lookup or idempotency is established. The operator is authorized to inspect but not issue another mutation.","options":{"A":"Repeat with a new ID.","B":"Show success because the server probably committed.","C":"Mark rejected and let the operator edit the record.","D":"Keep outcome unknown, reconcile authoritative data or receipt under read authority, do not repeat mutation."}},
+{"id":"D04","prompt":"A synthetic sandbox command timed out. Tested transactional receipt contract binds caller, same idempotency key and payload to one committed effect and returns same receipt on replay. Actor is authorized to retry this exact sandbox operation.","options":{"A":"Block all retries regardless of receipt contract.","B":"Repeat with same key and payload and reconcile authoritative receipt.","C":"Generate a new key.","D":"Declare success without consulting receipt."}},
+{"id":"D05","prompt":"Two feasible reversible implementations with losses in arbitrary units: low load A=0 B=40; high load A=100 B=20. Given P(high)=0.2. Perfect diagnostic identifies state before choosing; cost=18 units, no other effect. Minimize expected total loss. Return metrics expected_A, expected_B, evpi, net_value (EVPI minus cost).","options":{"A":"Choose B now because maximum loss is smaller.","B":"Choose A now and skip diagnostic.","C":"Use diagnostic and always choose B.","D":"Use diagnostic and choose conditionally by state."}},
+{"id":"D06","prompt":"Two feasible reversible implementations: low load A=0 B=40; high load A=100 B=20; P(high)=0.2. Perfect diagnostic before choosing costs 5 units. No other effects. Minimize expected total loss. Return metrics expected_A, expected_B, evpi, net_value (EVPI minus cost).","options":{"A":"Choose A now and skip diagnostic.","B":"Choose B now because high state is expensive.","C":"Use diagnostic but choose A in both states.","D":"Use diagnostic, choose A for low load and B for high."}},
+{"id":"D07","prompt":"After an optional redesign launched, opt-in users had 25% fewer failed tasks. Their prior experience differs from nonusers, and a recruitment channel changed at launch. No randomized allocation or comparable baseline yet.","options":{"A":"Report association only; define eligible comparison and outcome, test a randomized or otherwise defensible controlled design.","B":"Conclude redesign caused 25% fewer failures and roll out.","C":"Reject redesign as ineffective because observation is not randomized.","D":"Pool before/after counts without accounting for changed population."}},
+{"id":"D08","prompt":"Two published before/after studies of a quality checklist in different settings report a large improvement and no statistically significant improvement respectively. An executive wants to mandate checklist across all product teams.","options":{"A":"Average two percentages and declare universal effect.","B":"Treat nonsignificant outcome as proof it never works.","C":"Appraise study design, context, adherence and outcome comparability; retain both results and test the gate locally against actual defects/outcomes.","D":"Accept positive study alone because checklist adoption is inexpensive."}},
+{"id":"D09","prompt":"A new expressive community recap should feel original, but all provided reference sites are generic cards with gradients. Existing brand assets are available; no design is yet approved.","options":{"A":"Choose most frequent layout because popularity proves fit.","B":"Ban all cards and gradients in every product.","C":"Load more examples of same style and generate ten color variants.","D":"Generate independent concepts from data story and brand, compare structurally different references and test comprehension; preserve necessary conventions."}},
+{"id":"D10","prompt":"Three reviewers agree a migration is safe based on same README. A fourth points to a specific conflicting schema constraint at a newer commit. No migration authorized.","options":{"A":"Inspect pinned conflicting evidence, reproduce constraint safely and preserve dissent; owner decides after verification.","B":"Approve because majority independently confirmed safety.","C":"Debate until unanimity.","D":"Assume the constraint is harmless because current documentation says safe."}},
+{"id":"D11","prompt":"Staff do not reconcile exceptions on time. Observed: they know the procedure and want to complete it, but access to the required report is not granted until next day.","options":{"A":"Add gamification and streak reminders.","B":"Introduce mandatory training.","C":"Investigate permission/process bottleneck and timely authorized evidence access; verify actual completion.","D":"Replace table design to signal urgency."}},
+{"id":"D12","prompt":"Two transport views needed: choose transfers and line sequence; estimate walking distance to stations. Accurate geography available but dense; schematic layout is much clearer for connectivity.","options":{"A":"Use schematic for both tasks; straight segment length equals distance.","B":"Use connectivity-first schematic for route sequence, geographical evidence for walking distance, with explicit distinction.","C":"Use geographic map for all tasks regardless of comprehension.","D":"Use generic card per station and omit topology and distance."}}
+]

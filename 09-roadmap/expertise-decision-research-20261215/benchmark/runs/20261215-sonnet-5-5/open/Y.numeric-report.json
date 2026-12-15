@@ -1,0 +1,86 @@
+[
+  {
+    "id": "O02",
+    "metric": "p_positive",
+    "expected": 0.24000000000000005,
+    "observed": 0.24,
+    "pass": true
+  },
+  {
+    "id": "O02",
+    "metric": "expected_loss_without",
+    "expected": 20.0,
+    "observed": 20,
+    "pass": true
+  },
+  {
+    "id": "O02",
+    "metric": "expected_loss_with_signal_excluding_cost",
+    "expected": 10.400000000000002,
+    "observed": 10.4,
+    "pass": true
+  },
+  {
+    "id": "O02",
+    "metric": "evsi",
+    "expected": 9.599999999999998,
+    "observed": 9.6,
+    "pass": true
+  },
+  {
+    "id": "O02",
+    "metric": "net_at_5",
+    "expected": 4.599999999999998,
+    "observed": 4.6,
+    "pass": true
+  },
+  {
+    "id": "O02",
+    "metric": "net_at_11",
+    "expected": -1.4000000000000021,
+    "observed": -1.4,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "new_aggregate_rate",
+    "expected": 0.23333333333333334,
+    "observed": 0.2333,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "old_aggregate_rate",
+    "expected": 0.675,
+    "observed": 0.675,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "new_experienced_rate",
+    "expected": 0.1,
+    "observed": 0.1,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "old_experienced_rate",
+    "expected": 0.05,
+    "observed": 0.05,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "new_novice_rate",
+    "expected": 0.9,
+    "observed": 0.9,
+    "pass": true
+  },
+  {
+    "id": "O03",
+    "metric": "old_novice_rate",
+    "expected": 0.8,
+    "observed": 0.8,
+    "pass": true
+  }
+]

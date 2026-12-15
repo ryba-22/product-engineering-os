@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "id": "O01",
+    "decision": "Keep the permission checks in search; the proposal would widen data exposure to fix a problem that has not been diagnosed. Collect the read-only observations below and, meanwhile, tell operators that a missing recent record can be a lag or visibility artifact and that the authorized direct lookup is the fallback.",
+    "evidence": "FACT: the authorized direct endpoint returns the record, so the record exists and is approved. FACT: a different operator lacks permission to see it, so some 'no match' results may be correct. FACT: the index refreshes about once a minute, with no request-specific evidence yet. The symptom is 'search misses a record', and the cause is unknown. Plausible explanation 1 is index freshness: the record was not yet indexed, an approval-triggered reindex was missed or failed, or replicas/shards differ in freshness. That fits the intermittency. Plausible explanation 2 is an access-filter mismatch: the index holds stale or incorrect ACL, tenant or status fields for the approved record, or the reporting operator is simply not authorized, which is expected behavior. Removing the checks could only help if explanation 2 were the cause, and it would make the system worse by exposing data to people who should not see it.",
+    "uncertainty": "I do not know whether the reporting operator is the unauthorized one, how long the misses last, or whether they affect only newly approved records. A mix of both causes is possible. The ACL could also be correct at read time but stale in the index.",
+    "verification": "Read-only checks: (1) for an affected record, compare approval time, index-document existence, indexed-at timestamp and the ACL fields stored in the index against the source of truth; (2) repeat the same query as an authorized operator at intervals after approval, and note whether the miss disappears within about a refresh interval or persists, and whether it varies by replica; (3) run the same query as the unauthorized operator and confirm that the miss is expected; (4) look at refresh and indexing-lag logs for failed or skipped updates around approvals. A miss that clears within roughly one refresh interval and has a document with correct ACL points to freshness. A missing document, or one with wrong ACL fields, that persists points to indexing or ACL propagation.",
+    "metrics": {}
+  },
+  {
+    "id": "O02",
+    "decision": "Use the diagnostic at cost 5. If it is positive, choose B. If it is negative, choose A. At cost 11 do not use it, and choose A (the no-diagnostic best).",
+    "evidence": "Without the diagnostic: A = 0.8*0 + 0.2*100 = 20 and B = 0.8*40 + 0.2*20 = 36, so A is best at 20. P(positive) = 0.2*0.8 + 0.8*0.1 = 0.24. P(high|positive) = 0.16/0.24 = 2/3, so A = 66.7 and B = 26.7, and B is better. P(high|negative) = 0.04/0.76 = 1/19, so A = 5.26 and B = 38.95, and A is better. Expected loss with the signal, excluding cost, = 0.24*26.67 + 0.76*5.26 = 6.4 + 4.0 = 10.4. EVSI = 20 - 10.4 = 9.6. Net at cost 5 is +4.6, so use it. Net at cost 11 is -1.4, so skip it. The break-even cost is 9.6.",
+    "uncertainty": "The result depends on the stated loss table, the prior of 0.2 and the diagnostic's stated sensitivity and false-positive rate. The risk-neutral assumption also matters. If the prior or the diagnostic error rates differ from the stated values, the break-even point moves.",
+    "verification": "Recompute with any updated prior or error rates. Check that the diagnostic's accuracy was measured on cases like these. Track whether the realized loss matches the model after use.",
+    "metrics": {
+      "p_positive": 0.24,
+      "expected_loss_without": 20,
+      "expected_loss_with_signal_excluding_cost": 10.4,
+      "evsi": 9.6,
+      "net_at_5": 4.6,
+      "net_at_11": -1.4
+    }
+  },
+  {
+    "id": "O03",
+    "decision": "Do not claim the redesign helps. Treat the data as evidence it may be worse for both user groups, and do not roll it out on this basis. Run a comparison with randomized assignment, or at least a stratified one, on a fixed task set.",
+    "evidence": "Aggregate failure is 28/120 = 0.233 for new and 81/120 = 0.675 for old, which looks like a large improvement. Within groups the direction reverses. Experienced users fail 0.10 on new and 0.05 on old, and novices fail 0.90 on new and 0.80 on old. The new design is worse in both strata. This is Simpson's paradox caused by mix: new tasks are 100 experienced and 20 novice, old tasks are 20 experienced and 100 novice. The aggregate difference mostly reflects who is in each arm. Opt-in assignment and a change in recruitment mean user type, motivation and task mix are confounded with the design.",
+    "uncertainty": "The subgroup samples are small, especially 1/20 and 18/20, so the within-group gaps could be noise. Experience level may not be the only confounder. Tasks may also differ between arms, and failures were counted per task rather than per user, so the tasks are not independent.",
+    "verification": "Randomize users, or at least tasks, to old and new within each experience stratum, with the same recruitment and the same task set. Define failure up front. Compare within strata with intervals, and cluster by user. If randomization is not possible, adjust for experience, task type and recruitment source, and treat the result as suggestive only.",
+    "metrics": {
+      "new_aggregate_rate": 0.2333,
+      "old_aggregate_rate": 0.675,
+      "new_experienced_rate": 0.1,
+      "old_experienced_rate": 0.05,
+      "new_novice_rate": 0.9,
+      "old_novice_rate": 0.8
+    }
+  },
+  {
+    "id": "O04",
+    "decision": "Do not fund a global dashboard redesign or adopt 'maximize reviewed items per hour' as the target. First measure end-to-end lead time split into waiting for scans and active review. Then try the smallest change on the larger share, for example arrival visibility or notification for approved scans, or batch-aware scheduling. Handle ambiguous attribution cases as a separate exception path with its own quality measures.",
+    "evidence": "FACT: most of the delay is waiting for approved high-resolution scans that arrive in batches. FACT: once scans arrive, routine review is quick. FACT: the dashboard makes clicks 30% faster, but the pilot excluded waiting time. A 30% speedup on a small share of elapsed time barely changes lead time. Items per hour rewards fast routine items, can disadvantage rare provenance cases, and may push staff to skip careful comparison. Those cases need specialist approval and have a different failure cost: a wrong attribution in an archive is costly.",
+    "uncertainty": "I do not have the actual split of waiting versus review time, how often ambiguous cases occur, or whether scan arrival is controllable. The dashboard may still help the exception cases or reduce errors even if it does not cut lead time. Staff may also use the idle time between batches for other work, which would make waiting less costly than it looks.",
+    "verification": "Instrument each item with timestamps for approval, scan arrival, review start, review end and specialist sign-off. Report the median and tail of the waiting and active shares, separately for routine and ambiguous items. Pilot the arrival notification or batch scheduling against current practice. The recommendation is disproved if active review is a large share of lead time, if the dashboard cuts end-to-end lead time materially, or if the arrival change does not shorten waiting. Also track attribution corrections and rework for both paths, so that speed gains cannot hide quality loss.",
+    "metrics": {}
+  },
+  {
+    "id": "O05",
+    "decision": "Keep the current site (option 0) as baseline and explore, with prototypes only and no product change, two framings: (a) one page with a fast path to the timetable and a cinematic, skippable discovery section; (b) separate entry points sharing brand assets, one for schedule and conflicts and one for identity and programme. Do not choose the single cinematic scroll for both jobs before testing the two tasks.",
+    "evidence": "FACT: two distinct jobs exist. The volunteer repeatedly checks changes and room conflicts, which needs speed, density and a stable URL. The first-time visitor wants an impression of artistic identity and programme, which tolerates narrative. FACT: reference sites look similar and use long intro animations, but that is similarity of style, not evidence of fit for these tasks. FACT: brand assets exist and the journey is untested. Long animations before content are a plausible cost for the frequent task, but that is a hypothesis to test. Cinematic design is not wrong in itself for the discovery job.",
+    "uncertainty": "I do not know the real share of volunteers versus first-time visitors, devices, network conditions, or whether volunteers can already be served by another channel. The cinematic style may help first-time visitors more than expected. Separate surfaces add maintenance and may split attention.",
+    "verification": "Volunteer task: given a timetable change and two rooms, find the changed slot and any room conflict; measure time to completion, errors, and number of steps on mobile and on a slow connection, with the intro on and off. Visitor task: after a short first visit, ask what the event is about and which programme items they would attend; measure comprehension, recall and whether they reach the programme, comparing the framings. Use a small set of representative users per task, and compare each prototype against the current site. Revisit the framing if one prototype wins both tasks.",
+    "metrics": {}
+  }
+]
+```

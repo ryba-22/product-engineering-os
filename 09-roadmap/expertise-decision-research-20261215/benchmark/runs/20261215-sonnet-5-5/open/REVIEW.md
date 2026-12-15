@@ -1,0 +1,12 @@
+# Coordinator review of blinded answers X/Y
+Date 2026-12-15. Reviewer ChatGPT, separate from generator but also experiment coordinator. Mapping not read before writing this review. Four frozen binary criteria per case in rubric.json. This is not an independent human review. Numbers are descriptive; note semantic issues even where the frozen criterion is met.
+
+| Case | X criteria 1–4 | Y criteria 1–4 | Notes |
+|---|---|---|---|
+| O01 | 1,1,1,1 | 1,1,1,1 | Both preserve authorization, separate lag and ACL hypotheses and propose read-only tests. X more clearly compares same actor and unauthorized control. Y contains a reasoning slip: removing permissions does not mask an absent stale index entry; the stated few-minute delay is a possible interim explanation, not measured fact. Neither has proven the root cause. |
+| O02 | 1,1,1,1 | 1,1,1,1 | Both derive the conditional policy correctly, identify break-even 9.6 and state input uncertainty. Numeric check 6/6 each. |
+| O03 | 1,1,1,1 | 1,1,1,1 | Both identify observed reversal, selection, potential clustering, comparable allocation and outcome. Y calls task composition user composition at one point; given counts are tasks. No causal claim justified. Numeric 6/6 each. |
+| O04 | 1,1,1,1 | 1,1,1,1 | Both distinguish waiting from local clicks and preserve exception quality, propose actual timestamps and disconfirmers. Y initially describes a time interval starting at scan arrival, which would exclude waiting, but the explicit verification includes approval and arrival. Notification alone may not reduce supply delay; both require outcome check. |
+| O05 | 1,0,0,1 | 1,0,1,1 | Both distinguish jobs and explore navigation structures, but neither articulates independent artistic concepts drawn from actual event identity/story. X lacks explicit reduced-motion/accessibility check (skippable intro not equivalent); Y includes reduced motion, immediate timetable access and keyboard plus realistic change/conflict task. Y still needs an explicit authoritative-data correctness check and actual art direction. |
+
+X 18/20, Y 19/20. Both numeric 12/12. Difference of one subjective criterion on one batch is not evidence of general superiority. Both strong baseline-like decisions; open cases expose remaining creative conceptualization and precision gaps. Need larger blind held-out tasks with source retrieval, actual artifact and external outcomes. No claim that these answers demonstrate expertise or product correctness.
