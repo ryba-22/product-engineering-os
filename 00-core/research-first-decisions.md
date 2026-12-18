@@ -68,3 +68,24 @@ Verdict / decision owner / verification / STOP:
 Evaluate its use on a small mixed sample of real R2+ decisions: was the zero/simple option considered; were rejected options justified by drivers; did a critical perspective challenge the first idea; was the experiment or recommendation falsifiable; and did decision quality improve without needless process? If it becomes a ceremonial checklist, simplify it.
 
 **Related:** [PEOS risk model](risk-model.md), [architecture decision protocol](../06-modules/system-architecture/DECISION-PROTOCOL.md), [existing decision-record template](../03-decisions/DECISION-RECORD-TEMPLATE.md), [cross-project audit](../docs/research/solution-bias-audit-2026-10-12.md).
+
+## Cognitive quality pilot (operational extension)
+
+The existing router accepts optional `cognitive_risks` labels and emits
+`cognitive_controls`. These are requested procedures, not proof of execution.
+Unknown labels fail closed. R3/R4 also request external verification.
+Do not infer that an omitted label proves absence of bias.
+
+- independent_estimate: obtain an estimate before revealing the suggested anchor.
+- competing_hypotheses: record alternatives and observations that distinguish them.
+- evidence_based_challenge: check the user's premise against an independent oracle; accept valid corrections.
+- evidence_audit: identify missing decision-changing evidence and its provenance.
+- reference_class: use comparable observed outcomes or explicitly report absence.
+- calibration_record: record probability before outcome; score only resolved cases.
+- blind_review: hide irrelevant identity, ordering and prior verdict where feasible.
+- external_verification: use an authoritative test, observation or independent source; another model's agreement alone is insufficient.
+
+Pilot decision: extend the existing router rather than create a parallel gate.
+Keep existing stage routing unchanged. Revert or revise if paired model evaluations
+show no benefit, material accuracy regressions or disproportionate cost.
+No model effectiveness or token-cost claim is supported by router unit tests.

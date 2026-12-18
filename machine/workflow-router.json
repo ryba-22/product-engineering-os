@@ -23,6 +23,14 @@
     "user_visible_interaction": {"stages": [7, 8, 12, 15], "risk_floor": "R0"},
     "unknown_problem_or_outcome": {"stages": [1, 2], "risk_floor": "R1"}
   },
+  "cognitive_risk_controls": {
+    "anchoring": ["independent_estimate"],
+    "confirmation": ["competing_hypotheses"],
+    "sycophancy": ["evidence_based_challenge"],
+    "missing_evidence": ["evidence_audit"],
+    "forecasting": ["reference_class", "calibration_record"],
+    "reviewer_bias": ["blind_review"]
+  },
   "ordering": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 15, 18, 19, 20, 21, 22, 23, 24, 25],
   "reroute_triggers": [
     "task class changes",

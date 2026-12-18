@@ -62,7 +62,19 @@ def route_task(payload, config=None):
             stages.remove(stage)
             skipped.append({"stage": stage, "reason": "decision already backed by current evidence"})
 
+    cognitive_risks = payload.get("cognitive_risks", [])
+    if not isinstance(cognitive_risks, list) or any(not isinstance(x, str) for x in cognitive_risks):
+        raise ValueError("cognitive_risks must be a list of strings")
+    mapping = config.get("cognitive_risk_controls", {})
+    unknown = sorted(set(cognitive_risks) - set(mapping))
+    if unknown:
+        raise ValueError("unknown cognitive risk: " + ", ".join(unknown))
+    controls = list(dict.fromkeys(c for risk in cognitive_risks for c in mapping[risk]))
+    if effective_risk in {"R3", "R4"}:
+        controls.append("external_verification")
+
     return {
+        **({"cognitive_controls": controls} if controls else {}),
         "task_class": task_class,
         "risk": effective_risk,
         "stages": stages,

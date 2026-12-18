@@ -51,3 +51,20 @@ def test_production_data_mutation_requires_recovery_evidence_route():
 def test_unknown_concern_fails_closed():
     with pytest.raises(ValueError, match="unknown concerns"):
         route_work.route_task({"task_class": "BUG", "concerns": ["magic"]})
+
+def test_cognitive_controls_are_opt_in_and_deduplicated():
+    base = route_work.route_task({"task_class": "BUG"})
+    assert not base.get("cognitive_controls")
+    result = route_work.route_task({"task_class": "BUG", "cognitive_risks": ["anchoring", "confirmation", "anchoring"]})
+    assert result["cognitive_controls"] == ["independent_estimate", "competing_hypotheses"]
+    assert result["stages"] == base["stages"]
+
+
+def test_unknown_cognitive_risk_fails_closed():
+    with pytest.raises(ValueError, match="unknown cognitive risk"):
+        route_work.route_task({"task_class": "BUG", "cognitive_risks": ["magic"]})
+
+
+def test_high_risk_requires_external_verification():
+    result = route_work.route_task({"task_class": "BUG", "risk": "R3"})
+    assert "external_verification" in result["cognitive_controls"]
